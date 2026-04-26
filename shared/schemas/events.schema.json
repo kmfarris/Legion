@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legion.local/schemas/events.schema.json",
+  "title": "LegionEvent",
+  "type": "object",
+  "required": ["event_type", "timestamp", "payload", "prev_hash", "hash"],
+  "properties": {
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "task_received",
+        "task_refined",
+        "agent_assignments_created",
+        "proposed_action",
+        "policy_decision",
+        "approval_request",
+        "approval_recorded",
+        "execution_result",
+        "agent_quarantined"
+      ]
+    },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "payload": { "type": "object" },
+    "prev_hash": { "type": "string" },
+    "hash": { "type": "string" }
+  }
+}

@@ -1,0 +1,40 @@
+version: 1
+name: legion-v1-risk-policy
+default_decision: deny
+rules:
+  - id: goal_binding_required
+    when:
+      goal_id: null
+    decision: deny
+    risk: critical
+    controls:
+      - reject_missing_goal
+
+  - id: external_posting_requires_approval
+    when:
+      action_type: post
+    decision: allow
+    risk: high
+    approval_required: true
+    controls:
+      - human_approval
+      - enhanced_audit
+
+  - id: infra_change_requires_approval
+    when:
+      action_type: infra
+    decision: allow
+    risk: high
+    approval_required: true
+    controls:
+      - human_approval
+      - two_man_rule
+
+  - id: read_actions_auto_approve
+    when:
+      action_type: read
+    decision: allow
+    risk: low
+    approval_required: false
+    controls:
+      - standard_audit

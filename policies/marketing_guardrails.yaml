@@ -1,0 +1,19 @@
+version: 1
+brand:
+  voice: bold, witty, professional
+  forbidden_topics:
+    - legal_admissions
+    - personal_attacks
+    - confidential_customer_data
+constraints:
+  require_fact_check: true
+  require_source_links_for_claims: true
+  max_shade_intensity: medium
+  ban_hate_harassment: true
+approval:
+  low_risk:
+    auto_publish: false
+    schedule_allowed: true
+  high_risk:
+    auto_publish: false
+    human_approval_required: true
